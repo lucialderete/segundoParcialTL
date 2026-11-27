@@ -1,0 +1,9 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Algo salió mal";
+}
+
+<h1>Algo salió mal</h1>
+<p>No fue posible completar la operación. El error quedó registrado.</p>
+<p class="nota">Código para soporte: <code>@Model.RequestId</code></p>
+<p><a asp-controller="Home" asp-action="Index">← Volver al inicio</a></p>

@@ -1,0 +1,10 @@
+configuro el appsettings.json
+armo la carpeta Datos/ConexionDb.cs para conectar la bd
+veo q onda el program
+veo q onda los models
+
+en los controladores le agrego el coso apra que no ingrese
+[SoloAdmin]
+
+
+y que sea lo que dios quiera loco no se

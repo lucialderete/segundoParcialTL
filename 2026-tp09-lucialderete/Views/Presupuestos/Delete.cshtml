@@ -1,0 +1,9 @@
+@model SistemaPresupuestos.Models.Presupuesto
+@{ ViewData["Title"] = "Eliminar Presupuesto"; }
+<h2>¿Eliminar este presupuesto?</h2>
+<p><strong>Destinatario:</strong> @Model.NombreDestinatario (@Model.FechaCreacion.ToShortDateString())</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.IdPresupuesto" />
+    <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>

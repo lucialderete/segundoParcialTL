@@ -1,0 +1,44 @@
+@model ReservaDetalleViewModel
+@{
+    ViewData["Title"] = $"Reserva #{Model.Id}";
+}
+
+<h1>Reserva #@Model.Id</h1>
+
+<dl class="ficha">
+    <dt>Vuelo</dt>    <dd><a asp-controller="Vuelos" asp-action="Detalle" asp-route-id="@Model.VueloId">@Model.Vuelo</a> (@Model.Salida)</dd>
+    <dt>Pasajero</dt> <dd><a asp-controller="Pasajeros" asp-action="Detalle" asp-route-id="@Model.PasajeroId">@Model.Pasajero</a></dd>
+    <dt>Asiento</dt>  <dd>@Model.Asiento</dd>
+    <dt>Estado</dt>   <dd>@Model.Estado</dd>
+</dl>
+
+@if (Model.AdmiteEquipaje)
+{
+    <p><a class="boton" asp-controller="Equipaje" asp-action="Crear" asp-route-reservaId="@Model.Id">+ Agregar equipaje</a></p>
+}
+
+<h2>Equipaje despachado</h2>
+@if (Model.Piezas.Count == 0)
+{
+    <p>No hay piezas registradas para esta reserva.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr><th>Tipo</th><th>Peso (kg)</th></tr>
+        </thead>
+        <tbody>
+            @foreach (Equipaje pieza in Model.Piezas)
+            {
+                <tr>
+                    <td>@pieza.Tipo</td>
+                    <td>@pieza.PesoKg.ToString("0.##") kg</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p><strong>Total despachado:</strong> @Model.TotalKilos.ToString("0.##") kg</p>
+}
+
+<p><a asp-action="Index">← Volver a las reservas</a></p>

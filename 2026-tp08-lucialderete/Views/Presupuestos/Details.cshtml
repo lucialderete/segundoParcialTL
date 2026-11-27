@@ -1,0 +1,58 @@
+@model SistemaPresupuestos.Models.Presupuesto
+@{
+    var productos = ViewBag.Productos as List<SistemaPresupuestos.Models.Producto> ?? new();
+}
+
+<h2>Detalle del Presupuesto #@Model.IdPresupuesto</h2>
+
+<div class="card p-3 mb-4">
+    <p><strong>Destinatario:</strong> @Model.NombreDestinatario</p>
+    <p><strong>Fecha de Creación:</strong> @Model.FechaCreacion.ToString("dd/MM/yyyy")</p>
+    <p><strong>Cantidad Total de Productos:</strong> @Model.CantidadProductos()</p>
+    <p><strong>Subtotal (sin IVA):</strong> $@Model.MontoPresupuesto().ToString("N2")</p>
+    <p><strong>Total (con IVA 21%):</strong> $@Model.MontoPresupuestoConIva().ToString("N2")</p>
+</div>
+
+<h4>Productos Incluidos</h4>
+<table class="table table-bordered mb-4">
+    <thead class="table-secondary">
+        <tr>
+            <th>Producto</th>
+            <th>Precio Unitario</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var det in Model.Detalle)
+        {
+            <tr>
+                <td>@det.Producto.Descripcion</td>
+                <td>$@det.Producto.Precio.ToString("N2")</td>
+                <td>@det.Cantidad</td>
+                <td>$@((det.Producto.Precio * det.Cantidad).ToString("N2"))</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h5>Agregar Producto al Presupuesto</h5>
+<form asp-action="AgregarProducto" method="post" class="row g-3 mb-4">
+    <input type="hidden" name="idPresupuesto" value="@Model.IdPresupuesto" />
+    <div class="col-md-5">
+        <select name="idProducto" class="form-select" required>
+            @foreach (var p in productos)
+            {
+                <option value="@p.IdProducto">@p.Descripcion ($@p.Precio.ToString("N2"))</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="number" name="cantidad" class="form-control" min="1" value="1" required />
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-success">Agregar Ítem</button>
+    </div>
+</form>
+
+<a asp-action="Index" class="btn btn-secondary">Volver al Listado</a>

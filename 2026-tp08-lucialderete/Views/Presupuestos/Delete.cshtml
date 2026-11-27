@@ -1,0 +1,10 @@
+@model SistemaPresupuestos.Models.Presupuesto
+
+<h2>Eliminar Presupuesto</h2>
+<div class="alert alert-danger">
+    ¿Está seguro que desea eliminar el presupuesto #<strong>@Model.IdPresupuesto</strong> de <strong>@Model.NombreDestinatario</strong>?
+</div>
+<form asp-action="Delete" asp-route-id="@Model.IdPresupuesto" method="post">
+    <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

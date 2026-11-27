@@ -1,0 +1,58 @@
+@model VueloDetalleViewModel
+@{
+    ViewData["Title"] = $"Vuelo {Model.Numero}";
+}
+
+<h1>Vuelo @Model.Numero</h1>
+
+<dl class="ficha">
+    <dt>Ruta</dt>     <dd>@Model.Ruta</dd>
+    <dt>Salida</dt>   <dd>@Model.Salida</dd>
+    <dt>Duración</dt> <dd>@Model.Duracion</dd>
+    <dt>Precio</dt>   <dd>@Model.Precio</dd>
+    <dt>Asientos</dt> <dd>@Model.Libres libres de @Model.Capacidad</dd>
+    <dt>Bodega</dt>   <dd>@Model.KilosBodega.ToString("0.##") kg</dd>
+</dl>
+
+<h2>Mapa de asientos</h2>
+<table class="mapa-asientos">
+    <thead>
+        <tr>
+            <th></th>
+            @foreach (string letra in Model.Letras)
+            {
+                <th>@letra</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @for (int fila = 1; fila <= Model.Filas; fila++)
+        {
+            <tr>
+                <th>@fila</th>
+                @foreach (string letra in Model.Letras)
+                {
+                    string codigo = $"{fila}{letra}";
+                    bool ocupado = Model.Ocupados.Contains(codigo);
+                    if (ocupado)
+                    {
+                        <td class="ocupado">@codigo</td>
+                    }
+                    else if (Model.PermiteReservar)
+                    {
+                        <td class="libre">
+                            <a asp-controller="Reservas" asp-action="Crear"
+                               asp-route-vueloId="@Model.Id" asp-route-asiento="@codigo">@codigo</a>
+                        </td>
+                    }
+                    else
+                    {
+                        <td class="inactivo">@codigo</td>
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p><a asp-action="Index">← Volver a los vuelos</a></p>

@@ -1,0 +1,15 @@
+@model SistemaPresupuestos.Models.Presupuesto
+
+<h2>Nuevo Presupuesto</h2>
+<form asp-action="Create" method="post" class="col-md-6">
+    <div class="mb-3">
+        <label asp-for="NombreDestinatario" class="form-label">Nombre del Destinatario</label>
+        <input asp-for="NombreDestinatario" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaCreacion" class="form-label">Fecha de Creación</label>
+        <input asp-for="FechaCreacion" type="date" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-success">Crear</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

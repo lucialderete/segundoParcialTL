@@ -1,0 +1,40 @@
+@model EquipajeCrearViewModel
+@{
+    ViewData["Title"] = "Despachar equipaje";
+}
+
+<h1>Despachar equipaje</h1>
+
+<dl class="ficha">
+    <dt>Vuelo</dt>    <dd>@Model.Vuelo</dd>
+    <dt>Pasajero</dt> <dd>@Model.Pasajero</dd>
+    <dt>Asiento</dt>  <dd>@Model.Asiento</dd>
+</dl>
+
+<p class="nota">
+    Límites permitidos: <strong>Mano</strong> hasta @Equipaje.PesoMaximoMano kg (máx. @Equipaje.MaximoPiezasMano pieza) ·
+    <strong>Bodega</strong> hasta @Equipaje.PesoMaximoBodega kg (máx. @Equipaje.MaximoPiezasBodega piezas).
+</p>
+
+<form asp-action="Crear" method="post" class="formulario">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input asp-for="ReservaId" type="hidden" />
+
+    <label asp-for="Tipo"></label>
+    <select asp-for="Tipo" asp-items="Html.GetEnumSelectList<TipoEquipaje>()">
+        <option value="">— Elegir —</option>
+    </select>
+    <span asp-validation-for="Tipo"></span>
+
+    <label asp-for="PesoKg"></label>
+    <input asp-for="PesoKg" type="number" step="0.1" placeholder="15.5" />
+    <span asp-validation-for="PesoKg"></span>
+
+    <button type="submit">Despachar</button>
+</form>
+
+<p><a asp-controller="Reservas" asp-action="Detalle" asp-route-id="@Model.ReservaId">← Volver a la reserva</a></p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

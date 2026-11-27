@@ -1,0 +1,43 @@
+@model List<SistemaPresupuestos.Models.Producto>
+@{
+    ViewData["Title"] = "Productos";
+    bool esAdmin = Context.Session.GetString("Rol") == "Admin";
+}
+
+<h2>Productos</h2>
+
+@if (esAdmin)
+{
+    <p><a asp-action="Create" class="btn btn-primary">Nuevo Producto</a></p>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            @if (esAdmin)
+            {
+                <th>Acciones</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.IdProducto</td>
+                <td>@item.Descripcion</td>
+                <td>$@item.Precio</td>
+                @if (esAdmin)
+                {
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.IdProducto" class="btn btn-sm btn-warning">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.IdProducto" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,23 @@
+@model SistemaPresupuestos.Models.Presupuesto
+@{ ViewData["Title"] = "Detalle de Presupuesto"; }
+<h2>Presupuesto #@Model.IdPresupuesto</h2>
+<p><strong>Destinatario:</strong> @Model.NombreDestinatario | <strong>Fecha:</strong> @Model.FechaCreacion.ToShortDateString()</p>
+<p><a asp-action="AgregarProducto" asp-route-id="@Model.IdPresupuesto" class="btn btn-success btn-sm">+ Agregar Producto</a></p>
+<table class="table">
+    <thead>
+        <tr><th>Producto</th><th>Precio Unit.</th><th>Cantidad</th><th>Subtotal</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Detalle)
+        {
+            <tr>
+                <td>@item.Producto.Descripcion</td>
+                <td>$@item.Producto.Precio</td>
+                <td>@item.Cantidad</td>
+                <td>$@item.Subtotal</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p><strong>Total sin IVA:</strong> $@Model.MontoPresupuesto() | <strong>Total con IVA (21%):</strong> $@Model.MontoPresupuestoConIva()</p>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

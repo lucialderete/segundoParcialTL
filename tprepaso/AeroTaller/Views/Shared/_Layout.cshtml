@@ -1,0 +1,68 @@
+@inject IConfiguration Configuracion
+@{
+    string? rol = Context.Session.GetString(AutenticacionService.ClaveRol);
+    bool datosFalsos = Configuracion["OrigenDeDatos"] == "Falso";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · AeroTaller</title>
+    <link rel="stylesheet" href="~/css/sitio.css" />
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="marca" asp-controller="Home" asp-action="Index">AeroTaller</a>
+            <a asp-controller="Vuelos" asp-action="Index">Vuelos</a>
+            @if (rol is not null)
+            {
+                <a asp-controller="Reservas" asp-action="Index">Reservas</a>
+                <a asp-controller="Pasajeros" asp-action="Index">Pasajeros</a>
+            }
+            @if (rol == Roles.Admin)
+            {
+                <a asp-controller="Vuelos" asp-action="Crear">Nuevo vuelo</a>
+            }
+        </nav>
+        <div class="usuario">
+            @if (rol is not null)
+            {
+                <span>@Context.Session.GetString(AutenticacionService.ClaveNombre) <small>(@rol)</small></span>
+                <form asp-controller="Login" asp-action="Salir" method="post">
+                    <button type="submit" class="enlace">Salir</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Login" asp-action="Index">Ingresar</a>
+            }
+        </div>
+    </header>
+
+    @if (datosFalsos)
+    {
+        <div class="aviso-falso">Datos de prueba en memoria (OrigenDeDatos = Falso): al reiniciar la app se pierden los cambios.</div>
+    }
+
+    <main>
+        @if (TempData["Mensaje"] is string mensaje)
+        {
+            <p class="mensaje ok">@mensaje</p>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <p class="mensaje error">@error</p>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>AeroTaller · Taller de Lenguajes II</p>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

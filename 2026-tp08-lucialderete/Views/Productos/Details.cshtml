@@ -1,0 +1,10 @@
+@model SistemaPresupuestos.Models.Producto
+
+<h2>Detalle del Producto</h2>
+<div class="card p-3 mb-3">
+    <p><strong>ID:</strong> @Model.IdProducto</p>
+    <p><strong>Descripción:</strong> @Model.Descripcion</p>
+    <p><strong>Precio:</strong> $@Model.Precio.ToString("N2")</p>
+</div>
+<a asp-action="Edit" asp-route-id="@Model.IdProducto" class="btn btn-warning">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

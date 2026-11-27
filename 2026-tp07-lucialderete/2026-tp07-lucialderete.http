@@ -1,0 +1,6 @@
+@_2026_tp07_lucialderete_HostAddress = http://localhost:5260
+
+GET {{_2026_tp07_lucialderete_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

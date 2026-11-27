@@ -1,0 +1,71 @@
+@*
+    VISTA DE LOGIN AUTONOMA (copiar a Views/Login/Index.cshtml)
+    Requisitos del proyecto destino (los trae el template "ASP.NET Core Web App (MVC)" por defecto):
+      - Bootstrap 5 en el layout
+      - _ViewImports con: @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+    ADAPTAR: cambiar el namespace de la linea @model por el del proyecto (donde esta LoginViewModel).
+    No depende de site.css, ni de @section Scripts, ni de _ValidationScriptsPartial.
+*@
+@model TP_repaso2025.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<style>
+    .login-wrapper { min-height: 70vh; }
+    .login-card { max-width: 420px; border-radius: 1rem; overflow: hidden;
+        box-shadow: 0 1rem 2.5rem rgba(13,110,253,.15), 0 .25rem .75rem rgba(0,0,0,.08); }
+    .login-header { background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%); }
+    .login-avatar { width: 64px; height: 64px; border-radius: 50%;
+        background: rgba(255,255,255,.2); border: 2px solid rgba(255,255,255,.5); }
+    .login-card .form-control, .login-card .btn { border-radius: .6rem; }
+    .login-btn { background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%); border: 0; color: #fff;
+        transition: transform .15s ease, box-shadow .15s ease; }
+    .login-btn:hover { color: #fff; transform: translateY(-1px); box-shadow: 0 .5rem 1rem rgba(102,16,242,.3); }
+</style>
+
+<section class="login-wrapper d-flex justify-content-center align-items-center py-5">
+    <div class="login-card card border-0 w-100">
+        <div class="login-header text-center text-white p-4">
+            <div class="login-avatar mx-auto mb-3 d-flex justify-content-center align-items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
+                </svg>
+            </div>
+            <h4 class="mb-1 fw-semibold">Iniciar sesión</h4>
+            <p class="mb-0 small opacity-75">Ingresá tus credenciales para continuar</p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger py-2 small" role="alert">@Model.ErrorMessage</div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.UserName))
+            {
+                <p class="text-center text-muted small mb-3">Bienvenido <strong>@Model.UserName</strong></p>
+            }
+
+            @* ADAPTAR: controller/action si el LoginController tiene otro nombre *@
+            <form method="post" asp-controller="Login" asp-action="Login" novalidate>
+                <div class="form-floating mb-3">
+                    <input asp-for="UserName" type="text" class="form-control" placeholder="Usuario" autocomplete="username" required />
+                    <label asp-for="UserName">Usuario</label>
+                    <span asp-validation-for="UserName" class="text-danger small"></span>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Contraseña" autocomplete="current-password" required />
+                    <label asp-for="Password">Contraseña</label>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn login-btn btn-lg">Iniciar sesión</button>
+                    <a class="btn btn-outline-secondary" asp-controller="Login" asp-action="Index">Volver</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

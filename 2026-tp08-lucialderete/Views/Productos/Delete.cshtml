@@ -1,0 +1,10 @@
+@model SistemaPresupuestos.Models.Producto
+
+<h2>Eliminar Producto</h2>
+<div class="alert alert-danger">
+    ¿Está seguro que desea eliminar el producto <strong>@Model.Descripcion</strong> ($@Model.Precio.ToString("N2"))?
+</div>
+<form asp-action="Delete" asp-route-id="@Model.IdProducto" method="post">
+    <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

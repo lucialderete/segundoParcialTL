@@ -1,0 +1,56 @@
+@model ReservaIndexViewModel
+@{
+    ViewData["Title"] = "Reservas";
+}
+
+<h1>Reservas</h1>
+
+<p>
+    <a asp-action="Index">Todas</a> ·
+    <a asp-action="Index" asp-route-estado="Confirmada">Confirmadas</a> ·
+    <a asp-action="Index" asp-route-estado="Cancelada">Canceladas</a> ·
+    <a asp-action="Crear">Nueva reserva</a>
+</p>
+
+@if (Model.Reservas.Count == 0)
+{
+    <p>No hay reservas registradas.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Vuelo</th>
+                <th>Ruta</th>
+                <th>Salida</th>
+                <th>Pasajero</th>
+                <th>Asiento</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (ReservaListadoViewModel reserva in Model.Reservas)
+            {
+                <tr class="@(reserva.Cancelada ? "pasado" : "")">
+                    <td><a asp-controller="Vuelos" asp-action="Detalle" asp-route-id="@reserva.VueloId">@reserva.Vuelo</a></td>
+                    <td>@reserva.Ruta</td>
+                    <td>@reserva.Salida</td>
+                    <td><a asp-controller="Pasajeros" asp-action="Detalle" asp-route-id="@reserva.PasajeroId">@reserva.Pasajero</a></td>
+                    <td><a asp-action="Detalle" asp-route-id="@reserva.Id">@reserva.Asiento</a></td>
+                    <td>@reserva.Estado</td>
+                    <td>
+                        @if (reserva.PuedeCancelarse)
+                        {
+                            <form asp-action="Cancelar" asp-route-id="@reserva.Id" method="post"
+                                  onsubmit="return confirm('¿Cancelar la reserva?');">
+                                <button type="submit" class="peligro">Cancelar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

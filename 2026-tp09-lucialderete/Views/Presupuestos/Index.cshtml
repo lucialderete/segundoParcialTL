@@ -1,0 +1,24 @@
+@model List<SistemaPresupuestos.Models.Presupuesto>
+@{ ViewData["Title"] = "Presupuestos"; }
+<h2>Presupuestos</h2>
+<p><a asp-action="Create" class="btn btn-primary">Nuevo Presupuesto</a></p>
+<table class="table table-striped">
+    <thead>
+        <tr><th>ID</th><th>Destinatario</th><th>Fecha</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.IdPresupuesto</td>
+                <td>@p.NombreDestinatario</td>
+                <td>@p.FechaCreacion.ToShortDateString()</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@p.IdPresupuesto" class="btn btn-sm btn-info">Detalle</a>
+                    <a asp-action="Edit" asp-route-id="@p.IdPresupuesto" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@p.IdPresupuesto" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
