@@ -13,4 +13,4 @@ dotnet new mvc -o NombreProyecto — Crea un proyecto ASP.NET Core MVC.
 dotnet new webapi --use-controllers -o NombreProyecto — Crea un proyecto Web API basado en controladores.   
 dotnet add package NombrePaquete — Instala una dependencia NuGet en el proyecto (ej. Microsoft.Data.Sqlite, Serilog.AspNetCore, Swashbuckle.AspNetCore).   
 
-ola funciona
+ola funcionaakdjaskljdla
